@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #f1f5f9;
+  --border-hairline: #e2e8f0;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --club-primary: #2563eb;
+  --club-secondary: #e0f2fe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(1200px 520px at 50% -120px, #ffffff 0%, #f4f6f9 72%);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 12px 32px -8px rgba(15, 23, 42, 0.06);
+}
+
+.frosted-bar {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* 3D Collectible Card Slab */
+.perspective-1200 {
+  perspective: 1300px;
+}
+
+.card-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 22px 48px -14px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.card-back {
+  transform: rotateY(180deg) translateZ(1px);
+  background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+/* 6 Luxury Light Material Finishes */
+.mat-prospect {
+  background: linear-gradient(165deg, #ffffff 0%, #f8fcff 100%);
+  border: 1px solid rgba(2, 132, 199, 0.22);
+}
+
+.mat-standard {
+  background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid rgba(71, 85, 105, 0.18);
+}
+
+.mat-impact {
+  background: linear-gradient(150deg, #f0f9ff 0%, #ffffff 52%, #eef2ff 100%);
+  border: 1px solid rgba(37, 99, 235, 0.24);
+}
+
+.mat-elite {
+  background: linear-gradient(145deg, #ffffff 0%, #fefce8 48%, #f8fafc 100%);
+  border: 1px solid rgba(202, 138, 4, 0.30);
+}
+
+.mat-hero {
+  background: linear-gradient(145deg, #fff1f2 0%, #ffffff 50%, #ffe4e6 100%);
+  border: 1px solid rgba(225, 29, 72, 0.26);
+}
+
+.mat-national {
+  background: linear-gradient(150deg, #eff6ff 0%, #ffffff 50%, #fef2f2 100%);
+  border: 1px solid rgba(29, 78, 216, 0.24);
+}
+
+.card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 18px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    280px circle at var(--gx, 50%) var(--gy, 20%),
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0) 65%
+  );
+}
+
+.card-tilt:hover .card-glare {
+  opacity: 1;
+}
+
+.elite-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(255, 255, 255, 0.68) 46%,
+    rgba(254, 240, 138, 0.22) 52%,
+    rgba(255, 255, 255, 0) 72%
+  );
+}
+
+.hero-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    124deg,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(255, 255, 255, 0.64) 47%,
+    rgba(244, 63, 94, 0.12) 53%,
+    rgba(255, 255, 255, 0) 74%
+  );
+}
+
+.chamber-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
