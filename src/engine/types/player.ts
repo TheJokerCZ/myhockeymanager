@@ -1,3 +1,5 @@
+import type { PlayerAppearance } from '../appearance/generator';
+
 export const NATION_CODES = [
   'CAN',
   'USA',
@@ -230,6 +232,8 @@ interface BasePlayer {
   retrainTargetRole?: PlayerRole;
   contract: PlayerContract;
   cardSerial: string;
+  cardImageUrl?: string;
+  appearance?: PlayerAppearance;
   milestoneEditions: MilestoneEdition[];
   activeMilestone?: MilestoneEdition;
   scouting: ScoutingVisibility;

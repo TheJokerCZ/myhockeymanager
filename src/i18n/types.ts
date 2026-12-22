@@ -38,6 +38,8 @@ export interface TranslationDictionary {
     leftStick: string;
     rightStick: string;
     full24MatrixHeading: string;
+    radarProfileHeading: string;
+    radarProfileSubheading: string;
     selectCardHint: string;
     filterAll: string;
     filterForwards: string;

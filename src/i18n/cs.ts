@@ -26,6 +26,8 @@ export const csDictionary: TranslationDictionary = {
     leftStick: 'Levá hůl',
     rightStick: 'Pravá hůl',
     full24MatrixHeading: 'Kompletní matice 24 FM atributů',
+    radarProfileHeading: 'Biometrický radar hráče',
+    radarProfileSubheading: 'Souhrnný profil 6 klíčových kategorií mimo sběratelskou kartu',
     selectCardHint: 'Vybráno v inspektoru',
     filterAll: 'Všichni',
     filterForwards: 'Útok',

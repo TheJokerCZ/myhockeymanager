@@ -143,40 +143,9 @@ const sampleGoalie: GoaliePlayer = {
   },
 };
 
-describe('PlayerCard — Radar & Jersey modes, 3D flip, 24 FM attributes & Scouting fog', () => {
-  it('switches cleanly between Biometric Radar and Minimalist Jersey centerpiece modes', () => {
+describe('PlayerCard — Unique Cartoon Portrait, unified 44x44 badges, 3D flip, 24 FM attributes & Scouting fog', () => {
+  it('renders a unique cartoon player portrait alongside unified 44x44 corner crest & jersey badges, without the radar on card front', () => {
     const { rerender } = render(
-      <PlayerCard
-        player={sampleSkater}
-        clubName="Kingston Royals U20"
-        primaryColor="#2563EB"
-        secondaryColor="#E0F2FE"
-        language="cs"
-        artMode="radar"
-      />,
-    );
-
-    expect(screen.getByTestId('card-art-radar')).toBeInTheDocument();
-    expect(screen.queryByTestId('card-art-jersey')).not.toBeInTheDocument();
-
-    rerender(
-      <PlayerCard
-        player={sampleSkater}
-        clubName="Kingston Royals U20"
-        primaryColor="#2563EB"
-        secondaryColor="#E0F2FE"
-        language="cs"
-        artMode="jersey"
-      />,
-    );
-
-    expect(screen.getByTestId('card-art-jersey')).toBeInTheDocument();
-    expect(screen.queryByTestId('card-art-radar')).not.toBeInTheDocument();
-    expect(screen.getByText('VRÁNA')).toBeInTheDocument();
-  });
-
-  it('renders finalized C4 combined mode with radar and unified 44x44 corner crest & jersey badges', () => {
-    render(
       <PlayerCard
         player={sampleSkater}
         clubName="Kingston Royals U20"
@@ -184,18 +153,40 @@ describe('PlayerCard — Radar & Jersey modes, 3D flip, 24 FM attributes & Scout
         primaryColor="#2563EB"
         secondaryColor="#E0F2FE"
         language="cs"
-        artMode="combined"
       />,
     );
 
-    expect(screen.getByTestId('card-art-radar')).toBeInTheDocument();
-    expect(screen.getByTestId('card-art-jersey')).toBeInTheDocument();
+    const skaterPortrait = screen.getByTestId('card-art-portrait');
+    const skaterSig = skaterPortrait.getAttribute('data-appearance-sig');
+    expect(skaterSig).toBeTruthy();
 
+    // Radar must NOT be rendered inside the collectible card front
+    expect(screen.queryByTestId('card-art-radar')).not.toBeInTheDocument();
+
+    // Unified 44x44 corner logo and mini jersey badges remain untouched
     const crestBadge = screen.getByTestId('corner-crest-badge');
     const jerseyBadge = screen.getByTestId('corner-jersey-badge');
     expect(crestBadge).toHaveClass('w-[44px]', 'h-[44px]');
     expect(jerseyBadge).toHaveClass('w-[44px]', 'h-[44px]');
     expect(crestBadge).toHaveTextContent('KIN');
+    expect(screen.getByTestId('card-art-jersey')).toBeInTheDocument();
+
+    // Different player (goalie) produces a distinct appearance signature
+    rerender(
+      <PlayerCard
+        player={sampleGoalie}
+        clubName="Kingston Royals U20"
+        clubCode="KIN"
+        primaryColor="#2563EB"
+        secondaryColor="#E0F2FE"
+        language="cs"
+      />,
+    );
+
+    const goalieSig = screen.getByTestId('card-art-portrait').getAttribute('data-appearance-sig');
+    expect(goalieSig).toBeTruthy();
+    expect(goalieSig).not.toBe(skaterSig);
+    expect(goalieSig).toContain('goalie-mask');
   });
 
   it('flips 180deg on click and allows switching 24-attribute tabs & training focus without closing', () => {

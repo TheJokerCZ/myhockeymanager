@@ -5,6 +5,7 @@ import {
   SKATER_ATTRIBUTE_GROUPS,
   computeCardSummaryMetrics,
   computePlayerOvr,
+  generatePlayerAppearance,
   potentialCeilingToCapsules,
   resolveCardVisualSurface,
   resolveMaterialRarity,
@@ -19,7 +20,7 @@ import type {
 import { getDictionary } from '../../i18n';
 import type { CardArtMode, SupportedLanguage } from '../../i18n';
 import { CardJerseyArt } from './CardJerseyArt';
-import { CardRadarArt } from './CardRadarArt';
+import { CardPortraitArt } from './CardPortraitArt';
 import { FlagBadge } from './FlagBadge';
 import { PotentialCapsules } from './PotentialCapsules';
 
@@ -155,7 +156,7 @@ export interface PlayerCardProps {
   primaryColor?: string;
   secondaryColor?: string;
   language: SupportedLanguage;
-  artMode: CardArtMode;
+  artMode?: CardArtMode;
   flipped?: boolean;
   onFlipChange?: (flipped: boolean) => void;
   onTrainingFocusChange?: (playerId: string, focus: TrainingFocus) => void;
@@ -169,7 +170,6 @@ export function PlayerCard({
   primaryColor,
   secondaryColor = '#E2E8F0',
   language,
-  artMode,
   flipped: controlledFlipped,
   onFlipChange,
   onTrainingFocusChange,
@@ -188,6 +188,13 @@ export function PlayerCard({
   const surfaceStyle = SURFACE_VISUALS[visualSurface];
   const activeAccent = primaryColor ?? surfaceStyle.accent;
   const resolvedClubCode = clubCode ?? deriveClubCode(clubName);
+  const resolvedAppearance =
+    player.appearance ??
+    generatePlayerAppearance(`${player.id}-${player.firstName}-${player.lastName}`, {
+      age: player.age,
+      position: player.position,
+      nationality: player.nationality,
+    });
 
   const summary = computeCardSummaryMetrics(player.position, player.attributes);
   const fullName = `${player.firstName} ${player.lastName}`;
@@ -375,70 +382,56 @@ export function PlayerCard({
               </div>
             </div>
 
-            {/* Center Art Chamber: Combined C4 (Radar Hero + 44x44 Corner Logo & Jersey) | Radar | Jersey */}
-            <div
-              className="relative z-10 flex-1 my-2.5 rounded-xl border border-slate-200/70 chamber-grid overflow-hidden flex items-center justify-center p-1.5"
-              style={{
-                background:
-                  artMode === 'combined'
-                    ? 'rgba(255, 255, 255, 0.85)'
-                    : `radial-gradient(circle at 50% 48%, ${activeAccent}14 0%, rgba(255,255,255,0.70) 74%)`,
-              }}
-            >
-              {artMode === 'combined' ? (
-                <div className="relative w-full h-full flex items-center justify-center">
-                  <div className="w-[186px] h-[146px] -mt-3">
-                    <CardRadarArt
-                      axes={summaryItems}
-                      accentColor={activeAccent}
-                      jerseyNumber={player.jerseyNumber}
-                      showWatermark={false}
-                    />
-                  </div>
-                  <div
-                    data-testid="corner-crest-badge"
-                    className="absolute left-1.5 bottom-1.5 z-20 w-[44px] h-[44px] p-1 rounded-lg bg-white/92 backdrop-blur-sm border border-slate-200/90 flex items-center justify-center"
-                    style={{
-                      boxShadow: `0 6px 16px -8px ${hexToRgba(activeAccent, 0.28)}`,
-                    }}
-                  >
-                    <CardCornerCrest
-                      code={resolvedClubCode}
-                      primary={activeAccent}
-                      secondary={secondaryColor}
-                      className="w-8 h-8"
-                    />
-                  </div>
-                  <div
-                    data-testid="corner-jersey-badge"
-                    className="absolute right-1.5 bottom-1.5 z-20 w-[44px] h-[44px] p-1 rounded-lg bg-white/92 backdrop-blur-sm border border-slate-200/90 flex items-center justify-center"
-                    style={{
-                      boxShadow: `0 6px 16px -8px ${hexToRgba(activeAccent, 0.28)}`,
-                    }}
-                  >
-                    <CardJerseyArt
-                      lastName={player.lastName}
-                      jerseyNumber={player.jerseyNumber}
+            {/* Center Art Area: Frameless action illustration (or procedural fallback) + unified 44x44 Corner Logo & Jersey */}
+            <div className="relative z-10 flex-1 min-h-0 my-2 overflow-hidden flex items-center justify-center">
+              <div className="relative w-full h-full min-h-0 flex items-center justify-center">
+                {player.cardImageUrl ? (
+                  <img
+                    data-testid="card-art-illustration"
+                    src={player.cardImageUrl}
+                    alt={`${fullName} — ${player.position}`}
+                    draggable={false}
+                    className="w-full h-full max-h-full object-contain select-none"
+                  />
+                ) : (
+                  <div className="w-[186px] h-[160px] -mt-0.5">
+                    <CardPortraitArt
+                      appearance={resolvedAppearance}
                       primaryColor={activeAccent}
                       secondaryColor={secondaryColor}
-                      compact
                     />
                   </div>
+                )}
+                <div
+                  data-testid="corner-crest-badge"
+                  className="absolute left-1.5 bottom-1.5 z-20 w-[44px] h-[44px] p-1 rounded-lg bg-white/92 backdrop-blur-sm border border-slate-200/90 flex items-center justify-center"
+                  style={{
+                    boxShadow: `0 6px 16px -8px ${hexToRgba(activeAccent, 0.28)}`,
+                  }}
+                >
+                  <CardCornerCrest
+                    code={resolvedClubCode}
+                    primary={activeAccent}
+                    secondary={secondaryColor}
+                    className="w-8 h-8"
+                  />
                 </div>
-              ) : artMode === 'radar' ? (
-                <CardRadarArt
-                  axes={summaryItems}
-                  accentColor={activeAccent}
-                  jerseyNumber={player.jerseyNumber}
-                />
-              ) : (
-                <CardJerseyArt
-                  lastName={player.lastName}
-                  jerseyNumber={player.jerseyNumber}
-                  primaryColor={activeAccent}
-                  secondaryColor={secondaryColor}
-                />
-              )}
+                <div
+                  data-testid="corner-jersey-badge"
+                  className="absolute right-1.5 bottom-1.5 z-20 w-[44px] h-[44px] p-1 rounded-lg bg-white/92 backdrop-blur-sm border border-slate-200/90 flex items-center justify-center"
+                  style={{
+                    boxShadow: `0 6px 16px -8px ${hexToRgba(activeAccent, 0.28)}`,
+                  }}
+                >
+                  <CardJerseyArt
+                    lastName={player.lastName}
+                    jerseyNumber={player.jerseyNumber}
+                    primaryColor={activeAccent}
+                    secondaryColor={secondaryColor}
+                    compact
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Bottom Identity & 6-Column Telemetry Strip */}

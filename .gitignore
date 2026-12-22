@@ -1,4 +1,7 @@
 node_modules
 dist
 .superpowers
+.firebase
+tsconfig.tsbuildinfo
+pictures
 *.local

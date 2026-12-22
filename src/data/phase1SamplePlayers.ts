@@ -1,3 +1,4 @@
+import { generatePlayerAppearance } from '../engine';
 import type { Player } from '../engine';
 
 export interface ShowcasePlayerEntry {
@@ -8,7 +9,7 @@ export interface ShowcasePlayerEntry {
   accentSecondary: string;
 }
 
-export const INITIAL_SHOWCASE_PLAYERS: readonly ShowcasePlayerEntry[] = [
+const RAW_SHOWCASE_PLAYERS: readonly ShowcasePlayerEntry[] = [
   {
     clubNameCs: 'Kingston Royals U20',
     clubNameEn: 'Kingston Royals U20',
@@ -506,3 +507,33 @@ export const INITIAL_SHOWCASE_PLAYERS: readonly ShowcasePlayerEntry[] = [
     },
   },
 ];
+
+const _usedShowcaseAppearances = new Set<string>();
+
+// 1:1 verified transparent PNG comic-book action cutouts (no background, no ice, no duplicates)
+const SHOWCASE_CARD_ART: Partial<Record<string, string>> = {
+  'p-vrana-j1': '/assets/cards/career-p2.png',
+  'p-briggs-s1': '/assets/cards/career-p4.png',
+  'p-lindqvist-s2': '/assets/cards/career-p3.png',
+  'p-mcdairmid-97': '/assets/cards/career-p1.png',
+  'p-dostal-nat': '/assets/cards/career-p5.png',
+};
+
+export const INITIAL_SHOWCASE_PLAYERS: readonly ShowcasePlayerEntry[] = RAW_SHOWCASE_PLAYERS.map(
+  (entry) => ({
+    ...entry,
+    player: {
+      ...entry.player,
+      cardImageUrl: SHOWCASE_CARD_ART[entry.player.id],
+      appearance: generatePlayerAppearance(
+        `${entry.player.id}-${entry.player.firstName}-${entry.player.lastName}`,
+        {
+          age: entry.player.age,
+          position: entry.player.position,
+          nationality: entry.player.nationality,
+        },
+        _usedShowcaseAppearances,
+      ),
+    },
+  }),
+);

@@ -26,6 +26,8 @@ export const enDictionary: TranslationDictionary = {
     leftStick: 'Left stick',
     rightStick: 'Right stick',
     full24MatrixHeading: 'Complete 24-Attribute FM Matrix',
+    radarProfileHeading: 'Player Biometric Radar',
+    radarProfileSubheading: '6-axis attribute profile relocated to the player profile view',
     selectCardHint: 'Active in inspector',
     filterAll: 'All',
     filterForwards: 'Forwards',
